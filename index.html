@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Día de la Madre</title>
+
+  <!-- Fuentes bonitas desde Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== RESET Y VARIABLES ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rosa:       #c8556a;   /* color principal */
+      --rosa-claro: #f2a0b0;   /* rosa suave */
+      --rosa-pale:  #fce8ec;   /* fondo rosado */
+      --crema:      #fff8f0;   /* fondo general */
+      --texto:      #3a2030;   /* texto oscuro */
+      --texto-mid:  #7a4f5e;   /* texto secundario */
+    }
+
+    /* ===== FONDO GENERAL ===== */
+    body {
+      min-height: 100vh;
+      background-color: var(--crema);
+      font-family: 'Lato', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Degradado de fondo decorativo */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 10% 10%, #f9d4dc55 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, #fce8ec88 0%, transparent 50%);
+      z-index: 0;
+    }
+
+    /* ===== PÉTALOS FLOTANTES ===== */
+    .petal {
+      position: fixed;
+      width: 18px;
+      height: 24px;
+      border-radius: 100% 0 100% 0;
+      opacity: 0;
+      animation: floatPetal linear infinite; /* animación infinita */
+      z-index: 1;
+      pointer-events: none; /* no interfiere con clics */
+    }
+
+    /* Alterna la forma de los pétalos */
+    .petal:nth-child(odd)  { background: #f2a0b055; border-radius: 0 100% 0 100%; }
+    .petal:nth-child(even) { background: #c8556a33; }
+
+    /* Cada pétalo en posición y velocidad diferente */
+    .petal:nth-child(1)  { left: 5%;  animation-duration: 9s;  animation-delay: 0s;   }
+    .petal:nth-child(2)  { left: 20%; animation-duration: 12s; animation-delay: 2s;   }
+    .petal:nth-child(3)  { left: 35%; animation-duration: 8s;  animation-delay: 4s;   }
+    .petal:nth-child(4)  { left: 50%; animation-duration: 14s; animation-delay: 1s;   }
+    .petal:nth-child(5)  { left: 65%; animation-duration: 10s; animation-delay: 3s;   }
+    .petal:nth-child(6)  { left: 80%; animation-duration: 11s; animation-delay: 5s;   }
+    .petal:nth-child(7)  { left: 92%; animation-duration: 7s;  animation-delay: 0.5s; }
+
+    /* Keyframe: el pétalo cae de arriba hacia abajo girando */
+    @keyframes floatPetal {
+      0%   { transform: translateY(-40px) rotate(0deg);    opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(110vh) rotate(360deg);  opacity: 0; }
+    }
+
+    /* ===== TARJETA PRINCIPAL ===== */
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);          /* efecto vidrio */
+      border: 1px solid rgba(200,85,106,0.18);
+      border-radius: 24px;
+      padding: 3rem 2.5rem 2.5rem;
+      max-width: 480px;
+      width: 92%;
+      text-align: center;
+      box-shadow: 0 8px 48px rgba(200,85,106,0.12);
+      animation: fadeUp 1s ease forwards;   /* entra desde abajo */
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== TEXTOS ===== */
+    .flores    { font-size: 2rem; letter-spacing: 6px; margin-bottom: 1rem; }
+
+    .titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--rosa);
+      margin-bottom: 0.3rem;
+    }
+
+    .subtitulo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--texto-mid);
+      margin-bottom: 2rem;
+    }
+
+    /* ===== SEPARADOR ===== */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 auto 2rem;
+      width: 80%;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--rosa-claro), transparent);
+    }
+    .divider span { color: var(--rosa); font-size: 1.1rem; }
+
+    /* ===== CAJA DEL MENSAJE ===== */
+    .mensaje-box {
+      background: linear-gradient(135deg, var(--rosa-pale), #fff);
+      border: 1px solid rgba(200,85,106,0.15);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Comilla decorativa gigante */
+    .mensaje-box::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: var(--rosa-claro);
+      opacity: 0.35;
+      position: absolute;
+      top: -10px;
+      left: 8px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    #mensaje {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--texto);
+      line-height: 1.75;
+      position: relative;
+      z-index: 1;
+      /* Transición suave al cambiar mensaje */
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    /* Clase que agrega JS al cambiar mensaje */
+    #mensaje.fade-out {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    /* ===== CONTADOR Y PUNTOS ===== */
+    .contador {
+      font-size: 0.78rem;
+      color: var(--texto-mid);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 1.8rem; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rosa-claro);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .dot.active {
+      background: var(--rosa);
+      transform: scale(1.4);
+    }
+
+    /* ===== BOTONES ===== */
+    .btns { display: flex; gap: 12px; justify-content: center; }
+
+    button {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.65rem 1.5rem;
+      border-radius: 50px;
+      border: 1.5px solid var(--rosa);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline { background: transparent; color: var(--rosa); }
+    .btn-outline:hover { background: var(--rosa-pale); transform: translateY(-2px); }
+
+    .btn-fill { background: var(--rosa); color: white; }
+    .btn-fill:hover {
+      background: #b0485d;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(200,85,106,0.3);
+    }
+
+    .firma { margin-top: 2rem; font-size: 0.75rem; color: var(--rosa-claro); letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+
+  <!-- Pétalos (solo divs vacíos, CSS hace el resto) -->
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+
+  <!-- Tarjeta principal -->
+  <div class="card">
+
+    <p class="flores">🌸🌺🌹</p>
+    <h1 class="titulo">Feliz Día de la Madre</h1>
+    <p class="subtitulo">Un mensaje especial para ti</p>
+
+    <div class="divider"><span>❀</span></div>
+
+    <div class="mensaje-box">
+      <p id="mensaje"></p>
+    </div>
+
+    <p class="contador" id="contador"></p>
+
+    <!-- Los puntos se crean solos con JavaScript -->
+    <div class="dots" id="dots"></div>
+
+    <div class="btns">
+      <button class="btn-outline" onclick="anterior()">← Anterior</button>
+      <button class="btn-fill"    onclick="siguiente()">Siguiente →</button>
+    </div>
+
+    <p class="firma">con mucho amor 🌷</p>
+  </div>
+
+  <script>
+    // ===== TUS MENSAJES =====
+    const mensajes = [
+      "Hola Tu caribonita, quiero felicitarte por ese gran esfuerzo que haces por ser la mejor madre del mundo para tu hija.",
+      "Esa superheroína favorita de tu princesa, eres admiración y sencillez.",
+      "Inteligencia y belleza combinada con esa sonrisa y esos ojitos bonitos.",
+      "Pero para mí siempre serás mi admiración y un ser motivacional.",
+      "Te quiero tu caribonita, ¡Feliz Día de las Madres! 🌸"
+    ];
+
+    let indice = 0;
+
+    // ===== CREAR PUNTOS DINÁMICAMENTE =====
+    // En vez de escribir 5 <span> a mano, los creamos con JS
+    const dotsContainer = document.getElementById('dots');
+    mensajes.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => irA(i);          // cada punto lleva a su mensaje
+      dotsContainer.appendChild(dot);
+    });
+
+    // ===== MOSTRAR MENSAJE CON ANIMACIÓN =====
+    function mostrarMensaje() {
+      const p = document.getElementById('mensaje');
+
+      p.classList.add('fade-out');          // 1. lo hace desaparecer
+
+      setTimeout(() => {                    // 2. espera 350ms
+        p.textContent = mensajes[indice];   // 3. cambia el texto
+        document.getElementById('contador').textContent =
+          `Mensaje ${indice + 1} de ${mensajes.length}`;
+
+        // Actualiza qué punto está activo
+        document.querySelectorAll('.dot').forEach((d, i) => {
+          d.classList.toggle('active', i === indice);
+        });
+
+        p.classList.remove('fade-out');     // 4. lo hace aparecer de nuevo
+      }, 350);
+    }
+
+    // ===== NAVEGACIÓN =====
+    function siguiente() {
+      indice = (indice + 1) % mensajes.length;  // % evita pasarse del final
+      mostrarMensaje();
+    }
+
+    function anterior() {
+      indice = (indice - 1 + mensajes.length) % mensajes.length;
+      mostrarMensaje();
+    }
+
+    function irA(i) {
+      indice = i;
+      mostrarMensaje();
+    }
+
+    // Mostrar el primero al cargar
+    mostrarMensaje();
+  </script>
+
+</body>
+</html>
